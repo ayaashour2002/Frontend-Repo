@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aya Ashour Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+      :root {
+        --primary-color: #2798d0;
+        --secondary-color: #2575fc;
+        --background-color: #000000;
+        --text-color: #e0e0e0;
+        --card-bg-color: #111111;
+        --header-bg-color: rgba(0, 0, 0, 0.75);
+        --border-color: #333;
+        --gradient-primary: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+      }
+
+      /* Light Mode Theme Variables */
+      body.light-mode {
+        --background-color: #f7f9fc;
+        --text-color: #222;
+        --card-bg-color: #ffffff;
+        --header-bg-color: rgba(255, 255, 255, 0.75);
+        --border-color: #e0e0e0;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        overflow-x: hidden;
+        transition:
+          background-color 0.4s ease,
+          color 0.3s ease;
+      }
+
+      /* --- ANIMATED BACKGROUNDS --- */
+      .background-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+      }
+
+      /* Dark Mode: Particle Field */
+      .particles {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #0d0d0d;
+      }
+
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        background: var(--primary-color);
+        animation: float 25s infinite linear;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-1500px) translateX(100px);
+          opacity: 0;
+        }
+      }
+
+      /* Hide particles in light mode */
+      body.light-mode .particles {
+        display: none;
+      }
+
+      /* Light Mode: Soft Waves */
+      .waves {
+        display: none; /* Hidden by default */
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #f7f9fc;
+        overflow: hidden;
+      }
+
+      /* Show waves in light mode */
+      body.light-mode .waves {
+        display: block;
+      }
+
+      .wave {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.6;
+      }
+
+      .wave-1 {
+        width: 700px;
+        height: 700px;
+        background: #aed6f1; /* Light blue */
+        top: -150px;
+        left: -150px;
+        animation: drift 20s infinite alternate ease-in-out;
+      }
+
+      .wave-2 {
+        width: 600px;
+        height: 600px;
+        background: #d6eaf8; /* Lighter blue */
+        bottom: -200px;
+        right: -200px;
+        animation: drift 25s infinite alternate ease-in-out;
+      }
+
+      .wave-3 {
+        width: 500px;
+        height: 500px;
+        background: #ebf5fb; /* Almost white-blue */
+        bottom: 100px;
+        left: -100px;
+        animation: drift 18s infinite alternate ease-in-out;
+      }
+
+      @keyframes drift {
+        0% {
+          transform: translateY(0px) translateX(0px) scale(1);
+        }
+        100% {
+          transform: translateY(80px) translateX(-60px) scale(1.1);
+        }
+      }
+
+      /* --- END ANIMATED BACKGROUNDS --- */
+
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 0 20px;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 1rem 0;
+        background: var(--header-bg-color);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        z-index: 1000;
+        transition:
+          background-color 0.3s ease,
+          box-shadow 0.3s ease;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      body.light-mode header {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 90%;
+        margin: auto;
+      }
+
+      nav .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-color);
+        text-decoration: none;
+      }
+
+      nav .logo span {
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        align-items: center;
+      }
+
+      nav ul li {
+        margin-left: 25px;
+      }
+
+      nav ul li a {
+        color: var(--text-color);
+        text-decoration: none;
+        font-weight: 400;
+        transition: color 0.3s ease;
+        position: relative;
+        padding: 5px 0;
+      }
+
+      nav ul li a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--gradient-primary);
+        transition: width 0.3s ease;
+      }
+
+      nav ul li a:hover::after,
+      nav ul li a.active::after {
+        width: 100%;
+      }
+
+      #theme-toggle {
+        background: transparent;
+        border: none;
+        color: var(--text-color);
+        cursor: pointer;
+        font-size: 1.2rem;
+        transition:
+          color 0.3s ease,
+          transform 0.4s ease;
+      }
+
+      #theme-toggle:hover {
+        color: var(--secondary-color);
+        transform: scale(1.1) rotate(15deg);
+      }
+      #theme-toggle .fa-sun {
+        color: hsl(28, 100%, 50%);
+      }
+
+      .hamburger {
+        display: none;
+        cursor: pointer;
+      }
+
+      .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        background-color: var(--text-color);
+        transition: all 0.3s ease-in-out;
+      }
+
+      #hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-top: 60px; /* Header offset */
+      }
+
+      #hero .hero-content {
+        max-width: 800px;
+      }
+
+      #hero h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        line-height: 1.2;
+      }
+
+      #hero h1 .gradient-text {
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      #hero p.subtitle {
+        font-size: 1.2rem;
+        font-weight: 300;
+        margin-bottom: 1.5rem;
+      }
+
+      #hero .social-links a {
+        color: var(--text-color);
+        font-size: 1.5rem;
+        margin: 0 15px;
+        transition: all 0.3s ease;
+        display: inline-block;
+      }
+
+      #hero .social-links a:hover {
+        color: var(--secondary-color);
+        transform: translateY(-5px);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 28px;
+        background: var(--gradient-primary);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        margin-top: 2rem;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(37, 117, 252, 0.4);
+      }
+
+      .btn i {
+        margin-right: 8px;
+      }
+
+      section {
+        padding: 4rem 0;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 4rem;
+      }
+
+      .section-title span {
+        position: relative;
+      }
+
+      .section-title span::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: var(--gradient-primary);
+        border-radius: 2px;
+      }
+
+      #about .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        align-items: center;
+        gap: 3rem;
+      }
+
+      .about-image-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .about-image-container img {
+        width: 100%;
+        max-width: 300px;
+        border-radius: 50%;
+        border: 5px solid var(--secondary-color);
+        box-shadow: 0 10px 40px rgba(37, 117, 252, 0.3);
+        position: relative;
+        z-index: 2;
+      }
+
+      .about-image-container::before,
+      .about-image-container::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        z-index: 1;
+      }
+      .about-image-container::before {
+        width: 100%;
+        height: 100%;
+        max-width: 310px;
+        max-height: 310px;
+        border: 2px dashed var(--primary-color);
+        animation: rotate 30s linear infinite;
+      }
+      .about-image-container::after {
+        width: 80%;
+        height: 80%;
+        max-width: 250px;
+        max-height: 250px;
+        border: 2px dashed var(--secondary-color);
+        animation: rotate 20s linear infinite reverse;
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .about-text-content {
+        text-align: left;
+      }
+
+      .about-text-content p {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+        font-size: 1.1rem;
+      }
+
+      .grid-layout {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      /* Enhanced Card Styling */
+      .card {
+        padding: 2rem;
+        border-radius: 10px;
+        transition:
+          transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+          box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+          border-color 0.4s ease;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+      }
+
+      /* Light mode card */
+      body.light-mode .card {
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      /* Dark mode card */
+      body:not(.light-mode) .card {
+        background: rgba(25, 25, 25, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        border-color: var(--secondary-color);
+        box-shadow: 0 10px 40px rgba(37, 117, 252, 0.25);
+      }
+
+      .card h3 {
+        font-size: 1.4rem;
+        color: var(--secondary-color);
+        margin-bottom: 1rem;
+      }
+
+      .card h4 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--text-color);
+      }
+
+      .card p {
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+      }
+
+      .card .meta {
+        font-size: 0.9rem;
+        color: #aaa;
+        font-weight: 600;
+      }
+      body.light-mode .card .meta {
+        color: #777;
+      }
+
+      .prominent-edu {
+        border: 2px solid var(--primary-color) !important;
+        box-shadow: 0 2px 12px rgba(37, 117, 252, 0.2);
+      }
+
+      .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        justify-content: flex-start;
+        margin-bottom: 1.2rem;
+      }
+
+      .skill-tag {
+        background: var(--gradient-primary);
+        color: #fff;
+        padding: 0.5rem 1.1rem;
+        border-radius: 20px;
+        font-size: 1rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        box-shadow: 0 2px 8px rgba(154, 162, 176, 0.15);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        cursor: default;
+      }
+      .skill-tag i {
+        font-size: 1.1em;
+      }
+      .skill-tag:hover {
+        transform: scale(1.08);
+        box-shadow: 0 4px 16px rgba(37, 117, 252, 0.3);
+      }
+      .skill-summary {
+        background: rgba(37, 117, 252, 0.07);
+        border-radius: 8px;
+        padding: 0.7rem 1rem;
+        margin-top: 0.5rem;
+      }
+      .skill-summary ul {
+        margin: 0;
+        padding-left: 1.2rem;
+        color: #b3cfff;
+        font-size: 0.98rem;
+        list-style: disc inside;
+      }
+      body.light-mode .skill-summary ul {
+        color: var(--secondary-color);
+      }
+      .skill-summary li {
+        margin-bottom: 0.3rem;
+      }
+
+      .btn-secondary {
+        display: inline-block;
+        padding: 8px 18px;
+        background: transparent;
+        border: 1px solid var(--secondary-color);
+        color: var(--secondary-color);
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        margin-top: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary:hover {
+        background: var(--secondary-color);
+        color: #fff;
+      }
+
+      .btn-secondary i {
+        margin-right: 6px;
+      }
+
+      #contact .container {
+        text-align: center;
+      }
+
+      #contact p {
+        max-width: 600px;
+        margin: 0 auto 2rem;
+      }
+
+      .contact-info {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+      }
+
+      .contact-info .info-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0.5rem 1rem;
+        background: var(--card-bg-color);
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        border: 1px solid var(--border-color);
+      }
+      .contact-info .info-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 15px rgba(37, 117, 252, 0.2);
+      }
+
+      .contact-info i {
+        font-size: 1.5rem;
+        color: var(--secondary-color);
+      }
+
+      footer {
+        text-align: center;
+        padding: 2rem 0;
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .project-skills {
+        margin-bottom: 1rem;
+        background: rgba(37, 117, 252, 0.07);
+        border-radius: 8px;
+        padding: 0.7rem 1rem;
+      }
+      .project-skills strong {
+        color: var(--secondary-color);
+        font-size: 1rem;
+        display: block;
+        margin-bottom: 0.3rem;
+      }
+      .project-skills ul {
+        margin: 0;
+        padding-left: 1.2rem;
+        color: #b3cfff;
+        font-size: 0.98rem;
+        list-style: disc inside;
+      }
+      body.light-mode .project-skills ul {
+        color: var(--secondary-color);
+      }
+      .project-skills li {
+        margin-bottom: 0.2rem;
+      }
+
+      /* Mobile Responsive Styles */
+      @media (max-width: 992px) {
+        #about .about-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          text-align: center;
+        }
+        .about-image-container {
+          margin-bottom: 2rem;
+        }
+        .about-text-content {
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav ul {
+          position: fixed;
+          left: -100%;
+          top: 60px;
+          flex-direction: column;
+          background-color: var(--header-bg-color);
+          width: 100%;
+          text-align: center;
+          transition: 0.3s;
+          padding: 2rem 0;
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        nav ul.active {
+          left: 0;
+        }
+
+        nav ul li {
+          margin: 1.5rem 0;
+        }
+
+        .hamburger {
+          display: block;
+        }
+
+        .hamburger.active .bar:nth-child(2) {
+          opacity: 0;
+        }
+        .hamburger.active .bar:nth-child(1) {
+          transform: translateY(8px) rotate(45deg);
+        }
+        .hamburger.active .bar:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+
+        #hero h1 {
+          font-size: 2.5rem;
+        }
+
+        #hero p.subtitle {
+          font-size: 1rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background-animation">
+      <div class="particles"></div>
+      <div class="waves">
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+      </div>
+    </div>
+
+    <header>
+      <nav class="container">
+        <a href="#" class="logo"><span>Aya </span>Ashour</a>
+        <ul class="nav-menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <button id="theme-toggle" aria-label="Toggle theme">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+        <div class="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero">
+        <div class="hero-content" data-aos="fade-in" data-aos-duration="1000">
+          <h1>
+            Aya Ashour NourEldeen
+            <span class="gradient-text">Angular Frontend Developer</span>
+          </h1>
+
+          <div class="social-links">
+            <a
+              href="https://www.linkedin.com/in/aya-ashour-/"
+              target="_blank"
+              aria-label="LinkedIn"
+              ><i class="fab fa-linkedin"></i
+            ></a>
+            <a
+              href="https://github.com/ayaashour2002"
+              target="_blank"
+              aria-label="GitHub"
+              ><i class="fab fa-github"></i
+            ></a>
+            <a href="mailto:aya.ashour933@gmail.com" aria-label="Email"
+              ><i class="fas fa-envelope"></i
+            ></a>
+            <a
+              href="https://www.instagram.com/_ayaashour_/?utm_source=qr&igsh=MWxrbTlhanYyeHZmdg%3D%3D#"
+              target="_blank"
+              aria-label="Instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </div>
+          <a
+            href="https://drive.google.com/file/d/1c0JuNjiXPaNYHH-mWAeu_U_RpXdDc_W9/view?usp=drive_link"
+            download
+            class="btn"
+            ><i class="fas fa-download"></i> View Resume</a
+          >
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <h2 class="section-title aos-init aos-animate" data-aos="fade-up">
+            <span>About Me</span>
+          </h2>
+          <p
+            data-aos="fade-up"
+            data-aos-delay="100"
+            class="aos-init aos-animate"
+          >
+            Hi, I'm Aya Ashour — Frontend Web Developer skilled in building
+            responsive web applications using HTML5, CSS3, JavaScript (ES6+),
+            Angular, and Tailwind CSS. Experienced in working with REST APIs,
+            Git version control, and UI/UX principles. Strong understanding of
+            component-based architecture and cross-browser compatibility.
+          </p>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="container">
+          <h2 class="section-title" data-aos="fade-up">
+            <span>Education</span>
+          </h2>
+
+          <div class="grid-layout">
+            <div
+              class="card prominent-edu aos-init aos-animate"
+              data-aos="fade-up"
+            >
+              <h4>
+                B.Sc in Information Technology – Faculty of Computers and
+                Information
+              </h4>
+              <div class="edu-location">
+                <i class="fas fa-map-marker-alt"></i> Qena ,South Valley
+                University
+              </div>
+              <div class="score-row">
+                <span class="score-badge"
+                  ><i class="fas fa-calendar-alt"></i> 2020 – 2024</span
+                >
+                <span class="score-badge"
+                  ><i class="fas fa-graduation-cap"></i> Grade: Very Good</span
+                >
+              </div>
+              <div class="edu-focus">
+                <strong>Focus:</strong> Networking , Cybersecurity, Data
+                Analytics , Software Development.
+              </div>
+              <div class="edu-coursework">
+                <strong>Key Coursework:</strong>
+                <ul>
+                  <li>Data Structures and Algorithms</li>
+                  <li>Operating Systems</li>
+                  <li>Machine Learning</li>
+                  <li>Web &amp; App Development</li>
+                  <li>Computer Networks</li>
+                </ul>
+              </div>
+            </div>
+
+            <div
+              class="card prominent-edu aos-init aos-animate"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              <h4>Information Technology Institute (ITI) Internship</h4>
+              <div class="edu-location">
+                <i class="fas fa-map-marker-alt"></i> Qena Branch
+              </div>
+              <div class="score-row">
+                <span class="score-badge"
+                  ><i class="fas fa-calendar-alt"></i> Mar 2025 – Aug 2025</span
+                >
+              </div>
+              <div class="edu-focus">
+                <strong>Focus:</strong> Asp.net Full Stack Web Dvelopment.
+              </div>
+              <div class="edu-achievements">
+                <strong>Achievements:</strong>
+                <ul>
+                  <li>Frontend Development</li>
+                  <li>Backend Development</li>
+                  <li>Database</li>
+                  <li>Version Control with Git</li>
+                  <li>AI Tools</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="container">
+          <h2 class="section-title" data-aos="fade-up">
+            <span>Projects</span>
+          </h2>
+
+          <div class="grid-layout">
+            <div class="card aos-init aos-animate" data-aos="fade-right">
+              <h3>Personal Portfolio Website</h3>
+              <p>
+                A personal portfolio site showcasing my skills, projects, and
+                contact information. Designed with a modern responsive layout
+                and clean UI for employers and recruiters.
+              </p>
+              <div class="project-skills">
+                <strong>Skills Used:</strong>
+                <ul>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+
+                  <li>Responsive Design</li>
+                </ul>
+              </div>
+              <a
+                href="https://github.com/ayaashour2002/myportfolio.git"
+                target="_blank"
+                class="btn-secondary"
+                ><i class="fab fa-github"></i> View Code</a
+              >
+              <a
+                href="https://ayaashour-portfolio.netlify.app/"
+                target="_blank"
+                class="btn-secondary"
+              >
+                <i class="fas fa-external-link-alt"></i> View Live</a
+              >
+            </div>
+
+            <div class="card aos-init aos-animate" data-aos="fade-up">
+              <h3>DreamBin – ITI frontend project</h3>
+              <p>
+                Designed and published a fully responsive and modern web
+                interface using Tailwind CSS and JavaScript. Built dynamic
+                sections with component-based structure, ensuring accessibility
+                and visual consistency.
+              </p>
+              <div class="project-skills">
+                <strong>Skills Used:</strong>
+                <ul>
+                  <li>HTML</li>
+                  <li>Tailwind CSS</li>
+
+                  <li>JavaScript</li>
+                  <li>UI/UX Design</li>
+                </ul>
+              </div>
+              <a
+                href="https://github.com/MOSTAFA17RASHEEDY/E-commerce-DreemBin-Client-Side-Final-Project.git"
+                target="_blank"
+                class="btn-secondary"
+                ><i class="fab fa-github"></i> View Code</a
+              >
+              <a
+                href="https://dreambin.netlify.app/"
+                target="_blank"
+                class="btn-secondary"
+              >
+                <i class="fas fa-external-link-alt"></i> View Live</a
+              >
+            </div>
+
+            <div class="card aos-init aos-animate" data-aos="fade-left">
+              <h3>
+                “Saken” (Smart Housing Platform for Students)- Faculty
+                Graduation Project
+              </h3>
+              <p>
+                A full-featured web and mobile application designed to help
+                university students—especially non-local students—search,
+                compare, and book suitable accommodations based on their
+                location, budget, and preferences.
+              </p>
+              <div class="project-skills">
+                <strong>Skills Used:</strong>
+                <ul>
+                  <li>PHP</li>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>TypeScript</li>
+                  <li>Angular</li>
+                  <li>Figma</li>
+                  <li>Flutter</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card aos-init" data-aos="fade-right">
+              <h3>Fresh &amp; Delicious Pizza Website</h3>
+              <p>Modern Pizza Landing Page for True Pizza Lovers.</p>
+              <div class="project-skills">
+                <strong>Skills Used:</strong>
+                <ul>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+
+                  <li>Responsive Design</li>
+                </ul>
+              </div>
+              <a
+                href="https://github.com/ayaashour2002/pizza-landingPage"
+                target="_blank"
+                class="btn-secondary"
+                ><i class="fab fa-github"></i> View Code</a
+              >
+              <a
+                href="https://pizza-website-d7679d.netlify.app/"
+                target="_blank"
+                class="btn-secondary"
+              >
+                <i class="fas fa-external-link-alt"></i> View Live</a
+              >
+            </div>
+
+            <div class="card aos-init" data-aos="fade-right">
+              <h3>Travel Website</h3>
+              <p>
+                Responsive and Modern Travel Landing Page. Plan, Book, and
+                Explore – All in One Place.
+              </p>
+              <div class="project-skills">
+                <strong>Skills Used:</strong>
+                <ul>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>Bootstrap</li>
+                </ul>
+              </div>
+              <a
+                href="https://github.com/ayaashour2002/travel-landingPage"
+                target="_blank"
+                class="btn-secondary"
+                ><i class="fab fa-github"></i> View Code</a
+              >
+              <a
+                href="https://travel-website-8b6e76.netlify.app/"
+                target="_blank"
+                class="btn-secondary"
+              >
+                <i class="fas fa-external-link-alt"></i> View Live</a
+              >
+            </div>
+
+            <div class="card aos-init" data-aos="fade-up">
+              <h3>Modern Restaurant Website</h3>
+              <p>Responsive Restaurant Landing Page.</p>
+              <div class="project-skills">
+                <strong>Skills Used:</strong>
+                <ul>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                  <li>Responsive Design</li>
+                </ul>
+              </div>
+              <a
+                href="https://github.com/ayaashour2002/MyRestaurant.git"
+                target="_blank"
+                class="btn-secondary"
+                ><i class="fab fa-github"></i> View Code</a
+              >
+              <a
+                href="https://flavorhut.netlify.app/"
+                target="_blank"
+                class="btn-secondary"
+              >
+                <i class="fas fa-external-link-alt"></i> View Live</a
+              >
+            </div>
+
+            <div class="card aos-init" data-aos="fade-right">
+              <h3>JavaScript Projects</h3>
+              <p>More Than 9 JavaScript projects including:</p>
+              <ul style="margin-left: 15px">
+                <li>Todo List</li>
+                <li>Weather App</li>
+                <li>Random Password</li>
+                <li>Quiz App</li>
+                <li>Note App</li>
+              </ul>
+
+              <p></p>
+              <div class="project-skills">
+                <strong>Skills Used:</strong>
+                <ul>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+              </div>
+              <a
+                href="https://github.com/ayaashour2002/javascriptProjects.git"
+                target="_blank"
+                class="btn-secondary"
+                ><i class="fab fa-github"></i> View Code</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="container">
+          <h2 class="section-title" data-aos="fade-up"><span>Skills</span></h2>
+
+          <div class="grid-layout">
+            <div class="card aos-init aos-animate" data-aos="fade-up">
+              <h3><i class="fas fa-code"></i> Technical Skills</h3>
+              <div class="skills-list">
+                <span class="skill-tag"><i class="fas fa-code"></i> C#</span>
+                <span class="skill-tag"
+                  ><i class="fas fa-database"></i> Microsoft SQL Server</span
+                >
+                <span class="skill-tag"
+                  ><i class="fab fa-html5"></i> HTML5</span
+                >
+                <span class="skill-tag"
+                  ><i class="fab fa-css3-alt"></i> CSS3</span
+                >
+                <span class="skill-tag"
+                  ><i class="fas fa-palette"></i> Tailwind CSS</span
+                >
+                <span class="skill-tag"
+                  ><i class="fab fa-bootstrap"></i> Bootstrap</span
+                >
+                <span class="skill-tag"
+                  ><i class="fab fa-js-square"></i> JavaScript</span
+                >
+
+                <span class="skill-tag"
+                  ><i class="fab fa-angular"></i> Angular</span
+                >
+                <span class="skill-tag"
+                  ><i class="fab fa-figma"></i> Figma</span
+                >
+                <span class="skill-tag"
+                  ><i class="fas fa-pencil-ruler"></i> UI/UX</span
+                >
+              </div>
+              <div class="skill-summary">
+                <ul>
+                  <li>
+                    Proficient in ASP.NET Core, including MVC and Web API
+                    development.
+                  </li>
+                  <li>
+                    Experience in full-stack web application development with
+                    responsive mobile-friendly design.
+                  </li>
+                  <li>
+                    Strong skills in API design, integration, and RESTful
+                    services.
+                  </li>
+                  <li>
+                    Solid understanding of database modeling, management, and
+                    SQL Server.
+                  </li>
+                  <li>
+                    Version control and collaboration using Git and GitHub.
+                  </li>
+                  <li>Basic knowledge of unit testing.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div
+              class="card aos-init aos-animate"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <h3>
+                <i class="fas fa-user-friends"></i> Soft Skills &amp; Languages
+              </h3>
+              <div class="skills-list">
+                <span class="skill-tag"
+                  ><i class="fas fa-brain"></i> Creativity</span
+                >
+                <span class="skill-tag"
+                  ><i class="fas fa-search"></i> Attention to Detail</span
+                >
+                <span class="skill-tag"
+                  ><i class="fas fa-clock"></i> Time Management</span
+                >
+                <span class="skill-tag"
+                  ><i class="fas fa-users"></i> Teamwork</span
+                >
+                <span class="skill-tag"
+                  ><i class="fas fa-sync-alt"></i> Adaptability</span
+                >
+                <span class="skill-tag"
+                  ><i class="fas fa-comments"></i> Communication</span
+                >
+                <span class="skill-tag"
+                  ><i class="fas fa-language"></i> Arabic</span
+                >
+                <span class="skill-tag"
+                  ><i class="fas fa-language"></i> English</span
+                >
+              </div>
+              <div class="skill-summary">
+                <ul>
+                  <li>Effective collaboration in diverse teams.</li>
+                  <li>Strong analytical &amp; problem-solving skills.</li>
+                  <li>Multilingual communication.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="certifications">
+        <div class="container">
+          <h2 class="section-title" data-aos="fade-up">
+            <span>Certifications</span>
+          </h2>
+
+          <div class="grid-layout">
+            <div
+              class="card aos-init aos-animate"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              <h4>Foundations of Cyber Security</h4>
+              <p class="meta">Coursera</p>
+              <p>
+                Intro to cybersecurity, risk management, authentication, network
+                security basics.
+              </p>
+            </div>
+
+            <div class="card aos-init aos-animate" data-aos="fade-up">
+              <h4>Cybersecurity</h4>
+              <p class="meta">ITI</p>
+              <p>
+                Basic cybersecurity principles, data protection, secure coding
+                awareness, and common attack types (like phishing, malware,
+                etc.)
+              </p>
+            </div>
+
+            <div
+              class="card aos-init aos-animate"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
+              <h4>UX Design</h4>
+              <p class="meta">MaharaTech</p>
+              <p>
+                User-centered design, wireframing, UI principles, usability best
+                practices.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container aos-init aos-animate" data-aos="fade-up">
+          <h2 class="section-title"><span>Get In Touch</span></h2>
+          <p>
+            I'm currently looking for new opportunities and my inbox is always
+            open. Whether you have a question or just want to say hi, I'll get
+            back to you!
+          </p>
+          <div class="contact-info">
+            <div class="info-item">
+              <i class="fas fa-phone"></i>
+              <span>+20 1551325224</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-envelope"></i>
+              <span>aya.ashour933@gmail.com</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Qena, Egypt</span>
+            </div>
+          </div>
+          <a href="mailto:aya.ashour933@gmail.com" class="btn"
+            ><i class="fas fa-paper-plane"></i> Send Message</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>
+          Designed with
+          <i class="fas fa-heart" style="color: red"></i>
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      // Initialize AOS (Animate on Scroll)
+      AOS.init({
+        once: true,
+        duration: 800,
+        easing: "ease-in-out",
+      });
+
+      // Mobile Navigation (Hamburger Menu)
+      const hamburger = document.querySelector(".hamburger");
+      const navMenu = document.querySelector(".nav-menu");
+
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navMenu.classList.toggle("active");
+      });
+
+      document.querySelectorAll(".nav-menu a").forEach((n) =>
+        n.addEventListener("click", () => {
+          hamburger.classList.remove("active");
+          navMenu.classList.remove("active");
+        }),
+      );
+
+      // --- THEME TOGGLE SCRIPT ---
+      const themeToggle = document.getElementById("theme-toggle");
+      const body = document.body;
+      const themeIcon = themeToggle.querySelector("i");
+
+      const applyTheme = (theme) => {
+        if (theme === "light") {
+          body.classList.add("light-mode");
+          themeIcon.classList.remove("fa-moon");
+          themeIcon.classList.add("fa-sun");
+        } else {
+          body.classList.remove("light-mode");
+          themeIcon.classList.remove("fa-sun");
+          themeIcon.classList.add("fa-moon");
+        }
+      };
+
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener("click", () => {
+        let newTheme = body.classList.contains("light-mode") ? "dark" : "light";
+        applyTheme(newTheme);
+        localStorage.setItem("theme", newTheme);
+      });
+
+      // --- PARTICLE GENERATION SCRIPT ---
+      // This script is only for the dark mode particle background
+      function createParticles() {
+        const particleContainer = document.querySelector(".particles");
+        if (!particleContainer) return;
+
+        const particleCount = 100; // Adjust number of particles
+        for (let i = 0; i < particleCount; i++) {
+          let particle = document.createElement("div");
+          particle.classList.add("particle");
+
+          // Randomize properties
+          const size = Math.random() * 3 + 1; // Size from 1px to 4px
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+
+          particle.style.top = `${Math.random() * 100}%`;
+          particle.style.left = `${Math.random() * 100}%`;
+
+          // Randomize animation duration and delay
+          const duration = Math.random() * 15 + 10; // Duration 10s to 25s
+          const delay = Math.random() * 10; // Delay up to 10s
+          particle.style.animationDuration = `${duration}s`;
+          particle.style.animationDelay = `-${delay}s`;
+
+          particleContainer.appendChild(particle);
+        }
+      }
+
+      // Only create particles if in dark mode initially
+      if (!body.classList.contains("light-mode")) {
+        createParticles();
+      }
+    </script>
+  </body>
+</html>
